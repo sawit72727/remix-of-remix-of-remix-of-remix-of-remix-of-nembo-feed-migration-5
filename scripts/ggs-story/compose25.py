@@ -11,7 +11,46 @@ from normalize_titles import prepare_title
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 W, H = 2160, 3840
-MODEL = "Model: Chrome Ombre & Gold Tips"
+MODEL_NAME = "Chrome Ombre & Gold Tips"
+MAGENTA, DEEP, GOLD, GOLD_DARK, CREAM = (214, 40, 112), (150, 18, 72), (232, 190, 98), (176, 128, 46), (255, 246, 236)
+
+
+def _nail(d, cx, cy, s, tip):
+    """Small almond nail icon: blush base with a coloured tip."""
+    d.rounded_rectangle((cx - s * .42, cy - s, cx + s * .42, cy + s), radius=int(s * .42), fill=CREAM, outline=GOLD, width=max(3, int(s * .1)))
+    d.pieslice((cx - s * .42, cy - s, cx + s * .42, cy - s * .2), 180, 360, fill=tip)
+
+
+def draw_model_ribbon(img, plaque_top):
+    d = ImageDraw.Draw(img)
+    name_font = ImageFont.truetype(str(HERE / "promo-inputs/title.ttf"), 96)
+    tab_font = ImageFont.truetype(str(HERE / "promo-inputs/bold.ttf"), 46)
+    tw = d.textlength(MODEL_NAME, font=name_font)
+    bw, bh = int(tw + 300), 170
+    bx0 = (W - bw) // 2; by0 = plaque_top - bh - 70  # inside the central 3:4 feed crop
+    cy = by0 + bh / 2
+    # swallowtail ends tucked behind
+    for side in (-1, 1):
+        ex = bx0 if side < 0 else bx0 + bw
+        tail = [(ex - side * 30, by0 + 40), (ex + side * 150, by0 + 40), (ex + side * 95, cy + 40), (ex + side * 150, by0 + bh + 40), (ex - side * 30, by0 + bh + 40)]
+        d.polygon(tail, fill=DEEP)
+        d.polygon([(ex - side * 30, by0 + bh), (ex, by0 + bh + 40), (ex - side * 30, by0 + bh + 40)], fill=(100, 10, 48))
+    # main banner: shadow, gold trim, magenta body with lighter top band
+    d.rounded_rectangle((bx0, by0 + 14, bx0 + bw, by0 + bh + 14), radius=36, fill=(120, 12, 58))
+    d.rounded_rectangle((bx0, by0, bx0 + bw, by0 + bh), radius=36, fill=GOLD)
+    d.rounded_rectangle((bx0 + 9, by0 + 9, bx0 + bw - 9, by0 + bh - 9), radius=28, fill=MAGENTA)
+    d.rounded_rectangle((bx0 + 9, by0 + 9, bx0 + bw - 9, by0 + bh * .48), radius=28, fill=(232, 78, 146))
+    d.rectangle((bx0 + 9, by0 + bh * .36, bx0 + bw - 9, by0 + bh * .48), fill=(232, 78, 146))
+    d.line((bx0 + 30, by0 + bh - 26, bx0 + bw - 30, by0 + bh - 26), fill=GOLD, width=3)
+    # "MODEL" tab on top
+    lw = d.textlength("MODEL", font=tab_font) + 90
+    lx0 = (W - lw) / 2
+    d.rounded_rectangle((lx0, by0 - 46, lx0 + lw, by0 + 30), radius=38, fill=CREAM, outline=GOLD, width=6)
+    d.text((W / 2, by0 - 8), "MODEL", font=tab_font, fill=DEEP, anchor="mm")
+    # nail icons each side: chrome ombre left, gold tips right
+    _nail(d, bx0 + 85, cy + 8, 46, (130, 40, 70))
+    _nail(d, bx0 + bw - 85, cy + 8, 46, GOLD)
+    d.text((W / 2, cy + 12), MODEL_NAME, font=name_font, fill=(255, 255, 255), anchor="mm", stroke_width=4, stroke_fill=DEEP)
 
 
 def build():
@@ -39,16 +78,8 @@ def build():
     arr[..., 3] = a
     img = Image.fromarray(arr, "RGBA")
 
-    # Model pill under the plaque.
-    font = ImageFont.truetype(str(HERE / "promo-inputs/bold.ttf"), 80)
-    d = ImageDraw.Draw(img)
-    tw = d.textlength(MODEL, font=font)
-    mw, mh = int(tw + 160), 170
-    mx0 = (W - mw) // 2; my0 = py0 - mh - 40  # inside the central 3:4 feed crop
-    d.rounded_rectangle((mx0, my0 + 12, mx0 + mw, my0 + mh + 12), radius=85, fill=(196, 30, 96))
-    d.rounded_rectangle((mx0, my0, mx0 + mw, my0 + mh), radius=85, fill=(255, 255, 255))
-    d.rounded_rectangle((mx0 + 10, my0 + 10, mx0 + mw - 10, my0 + mh - 10), radius=75, fill=(196, 30, 96))
-    d.text((W / 2, my0 + mh / 2), MODEL, font=font, fill=(255, 255, 255), anchor="mm")
+    # Model ribbon above the plaque: swallowtail banner, gold trim, small "MODEL" tab, nail icons.
+    draw_model_ribbon(img, py0)
 
     img.save(HERE / "story25-overlay.png", optimize=True)
     ys, xs = np.where(win)
