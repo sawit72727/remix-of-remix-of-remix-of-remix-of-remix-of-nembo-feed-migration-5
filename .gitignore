@@ -34,3 +34,4 @@ dist-ssr
 # Python build output
 __pycache__/
 *.pyc
+scripts/ggs-story/story25-ai-source.mp4

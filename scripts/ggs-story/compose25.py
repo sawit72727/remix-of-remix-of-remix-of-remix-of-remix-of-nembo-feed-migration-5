@@ -11,7 +11,7 @@ from normalize_titles import prepare_title
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 W, H = 2160, 3840
-MODEL = "Model: Chrome Ombre"
+MODEL = "Model: Chrome Ombre & Gold Tips"
 
 
 def build():
@@ -40,11 +40,11 @@ def build():
     img = Image.fromarray(arr, "RGBA")
 
     # Model pill under the plaque.
-    font = ImageFont.truetype(str(HERE / "promo-inputs/bold.ttf"), 92)
+    font = ImageFont.truetype(str(HERE / "promo-inputs/bold.ttf"), 80)
     d = ImageDraw.Draw(img)
     tw = d.textlength(MODEL, font=font)
     mw, mh = int(tw + 160), 170
-    mx0 = (W - mw) // 2; my0 = py0 + ph + 70
+    mx0 = (W - mw) // 2; my0 = py0 - mh - 40  # inside the central 3:4 feed crop
     d.rounded_rectangle((mx0, my0 + 12, mx0 + mw, my0 + mh + 12), radius=85, fill=(196, 30, 96))
     d.rounded_rectangle((mx0, my0, mx0 + mw, my0 + mh), radius=85, fill=(255, 255, 255))
     d.rounded_rectangle((mx0 + 10, my0 + 10, mx0 + mw - 10, my0 + mh - 10), radius=75, fill=(196, 30, 96))
