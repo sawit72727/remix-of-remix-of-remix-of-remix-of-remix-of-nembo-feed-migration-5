@@ -48,3 +48,4 @@
 - [x] GGS Feed 77: video pilihan nail art dengan tangan realistis, bingkai kepang, pratinjau dan MP4 yang sama; periksa putar dan unduhan.
 - [x] GGS Feed 77: gerakan video dihaluskan (60 fps) dan pergantian adegan dibuat melebur, tidak patah-patah.
 - [x] GGS Feed 78: Contact Center dengan cowok-cewek naik motor GGS, WhatsApp, Instagram, jam buka dan booking.
+- [x] GGS Feed 78: tulisan GGS di atas dihapus, semua isi diratakan ke tengah bingkai.
