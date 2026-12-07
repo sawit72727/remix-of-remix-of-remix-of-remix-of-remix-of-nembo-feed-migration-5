@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] GGS Feed 76: kelebihan treatment, desain bingkai kepang dan PNG pratinjau/unduhan yang sama; terverifikasi di ponsel dan komputer.
+- [x] Sesuaikan isi Feed 76: tempat, pelayanan terapis, promo, cepat tanggap, serta pilihan treatment.
+
 - [x] GGS Story 25: video Nail Art dibuat ulang AI 8 detik 1080×1920, pratinjau dan MP4 sama; versi sebelumnya disimpan.
 
 - [x] GGS Feed 73: Promo Malam Minggu dalam bingkai kepang Feed 71; tiga paket dan harga sesuai pesanan, PNG tertanam dengan pratinjau/unduhan identik.
