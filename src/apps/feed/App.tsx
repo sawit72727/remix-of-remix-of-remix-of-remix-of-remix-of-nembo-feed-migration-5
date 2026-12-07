@@ -184,6 +184,7 @@ const GGS_FEED_75_PNG = '/ggs-feed/ggs-feed-75-home-service.png?v=2';
 const GGS_FEED_76_PNG = '/ggs-feed/ggs-feed-76-kelebihan-treatment.png?v=3';
 const GGS_FEED_77_MP4 = '/ggs-feed/ggs-feed-77-pilihan-nail-art.mp4?v=2';
 const GGS_FEED_78_PNG = '/ggs-feed/ggs-feed-78-contact-center.png?v=2';
+const GGS_FEED_79_PNG = '/ggs-feed/ggs-feed-79-promo-lotion.png?v=1';
 const GGS_FEED_77_POSTER = '/ggs-feed/ggs-feed-77-poster.jpg?v=2';
 import ggsStoryReelsCover from '@/assets/ggs-story-12-creambath-reels-cover.png.asset.json';
 import ggsStoryUltahArka from '@/assets/ggs-story-10-ultah-ade-arka-hd.mp4.asset.json';
@@ -449,7 +450,7 @@ type FeedSlide =
   | 65
   | 66 | 67 | 68 | 69 | 70 | 71 | 72 | 73 | 74 | 75 | 76 | 77 | 78 | 79;
 
-type ClientSlide = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 32 | 33 | 34 | 35 | 36 | 37 | 38 | 39 | 40 | 41 | 42 | 43 | 44 | 45 | 46 | 47 | 48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 | 58 | 59 | 60 | 61 | 62 | 63 | 64 | 65 | 66 | 67 | 68 | 69 | 70 | 71 | 72 | 73 | 74 | 75 | 76 | 77 | 78;
+type ClientSlide = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 32 | 33 | 34 | 35 | 36 | 37 | 38 | 39 | 40 | 41 | 42 | 43 | 44 | 45 | 46 | 47 | 48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 | 58 | 59 | 60 | 61 | 62 | 63 | 64 | 65 | 66 | 67 | 68 | 69 | 70 | 71 | 72 | 73 | 74 | 75 | 76 | 77 | 78 | 79;
 
 const cafes = [
   {
@@ -3070,6 +3071,13 @@ function ClientFeedArtwork({
   isStory: boolean;
   slide: ClientSlide;
 }) {
+  if (!isStory && slide === 79) {
+    return (
+      <section ref={exportRef} aria-label="GGS Feed Promo Lotion" className="aspect-[3/4] w-full">
+        <img src={GGS_FEED_79_PNG} alt="Promo Sherlina Silk Moisturizer Lotion 250 gr, diskon jadi Rp60.000 di GGS Beauty" className="block h-full w-full object-contain" />
+      </section>
+    );
+  }
   if (!isStory && slide === 78) {
     return (
       <section ref={exportRef} aria-label="GGS Feed Contact Center" className="aspect-[3/4] w-full">
@@ -3825,7 +3833,7 @@ function App() {
       : isGgsFeed
       ? isGgsStory
         ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]
-        : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78]
+        : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79]
       : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, ...DIVISION_SLIDES, NEMPO_PAHLAWAN_SLIDE, NEMPO_CS_SLIDE, NEMPO_BAJIDORAN_SLIDE, NEMPO_BAJIDORAN_REEL_SLIDE, NEMPO_BAJIDORAN_SAWER_SLIDE, 49, NEMPO_SADULI_DJ_SLIDE, NEMPO_AJAK_REQUEST_SLIDE, NEMPO_HARI_INI_SLIDE, NEMPO_TERIMA_KASIH_SLIDE, NEMPO_MALAM_MINGGU_SLIDE, NEMPO_KOLABORASI_SLIDE, NEMPO_KOLABORASI_CARA_SLIDE, NEMPO_CAR_FREE_DAY_SLIDE, NEMPO_CFD_INFO_SLIDE, ...NEMPO_MOMEN_DIGITAL_SLIDES, NEMPO_BAJIDORAN_FEST_SLIDE, NEMPO_HARI_GURU_SLIDE, ...CALENDAR_SLIDES, NEMPO_TAHUN_BARU_SLIDE];
   const selectedSlide =
     isGgsFeed ? activeClientSlide : activeSlide;
@@ -4602,6 +4610,14 @@ function App() {
                   Video {activeClientSlide === 7 ? 20 : 15} detik · 1080×1440 · 30 fps.
                 </p>
               </>
+            ) : isGgsFeed && !isGgsStory && activeClientSlide === 79 ? (
+              <PrebuiltPngDownload
+                key="ggs-feed-79"
+                src={GGS_FEED_79_PNG}
+                fileName="GGS-Feed-79-Promo-Lotion.png"
+                label="Download PNG"
+                className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              />
             ) : isGgsFeed && !isGgsStory && activeClientSlide === 78 ? (
               <PrebuiltPngDownload
                 key="ggs-feed-78"
