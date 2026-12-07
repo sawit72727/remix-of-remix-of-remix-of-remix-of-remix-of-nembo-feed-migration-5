@@ -45,4 +45,4 @@
 - Story 25: video 15 detik di dalam bingkai kepang
 - [x] GGS Story 25: reel 15 detik dengan bingkai kepang, tulisan Nail Art dan "Model: Chrome Ombre"; pratinjau dan MP4 sama.
 - [x] GGS Story 25: video AI 15 detik satu tangan (Chrome Ombre lalu Gold Tips); teks model di dalam potongan sampul feed 3:4.
-- [ ] GGS Feed 77: video pilihan nail art dengan tangan realistis, bingkai kepang, pratinjau dan MP4 yang sama; periksa putar dan unduhan.
+- [x] GGS Feed 77: video pilihan nail art dengan tangan realistis, bingkai kepang, pratinjau dan MP4 yang sama; periksa putar dan unduhan.
