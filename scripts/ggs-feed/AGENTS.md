@@ -3,3 +3,5 @@
 - Feed 74: build_open_74.py + open74.json (reuses build_promo_73 frame helpers); AI model cut out on a plain pink backdrop (owner rejected a photo background) plus botanical title art, one preview/download PNG; why: hours stay tested and preview matches download.
 - Feed 75 uses build_home_75.py and home75.json for a single embedded preview/download PNG; keep the scooter cutout within the braid opening and omit star decorations because the owner wants clear headroom.
 - Feed 76 uses build_benefits_76.py and benefits76.json for one embedded preview/download PNG; render its title with real font glyphs to preserve spelling and rebuild after composition changes.
+
+- Feed 77 uses build_nails_77.py for the braid overlay and one embedded MP4 plus extracted poster; why: preview/download and remixes must preserve the same video.
