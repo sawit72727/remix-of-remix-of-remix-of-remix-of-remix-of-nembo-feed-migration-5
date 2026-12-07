@@ -35,7 +35,16 @@ def build(out=ROOT / "public/ggs-feed/ggs-feed-79-promo-lotion.png"):
     center(d, 560, "Moisturizer Lotion", f(84, "title"), ACCENT)
     # bottom plaque of the frame carries the price
     d.rounded_rectangle((330, 2470, 1830, 2770), radius=52, fill="#fff4f8", outline="#f3a6c4", width=6)
-    d.text((CX, 2540), "DISKON JADI", font=f(52), fill=ACCENT, anchor="mm")
+    # normal price struck through (owner: dari 80.000 jadi 60.000)
+    lf, pf = f(52), f(60)
+    a, b = "DARI ", "Rp80.000"
+    c = "  JADI"
+    wa, wb, wc = d.textlength(a, font=lf), d.textlength(b, font=pf), d.textlength(c, font=lf)
+    x = CX - (wa + wb + wc) / 2
+    d.text((x, 2540), a, font=lf, fill=ACCENT, anchor="lm")
+    d.text((x + wa, 2540), b, font=pf, fill="#9b6a80", anchor="lm")
+    d.line((x + wa - 6, 2542, x + wa + wb + 6, 2542), fill=ACCENT, width=7)
+    d.text((x + wa + wb, 2540), c, font=lf, fill=ACCENT, anchor="lm")
     d.text((CX, 2665), "Rp60.000", font=f(150, "title"), fill=INK, anchor="mm")
     result = frame.copy()
     result.paste(img, (0, 0), mask)

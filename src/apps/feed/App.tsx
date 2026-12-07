@@ -184,7 +184,7 @@ const GGS_FEED_75_PNG = '/ggs-feed/ggs-feed-75-home-service.png?v=2';
 const GGS_FEED_76_PNG = '/ggs-feed/ggs-feed-76-kelebihan-treatment.png?v=3';
 const GGS_FEED_77_MP4 = '/ggs-feed/ggs-feed-77-pilihan-nail-art.mp4?v=2';
 const GGS_FEED_78_PNG = '/ggs-feed/ggs-feed-78-contact-center.png?v=2';
-const GGS_FEED_79_PNG = '/ggs-feed/ggs-feed-79-promo-lotion.png?v=3';
+const GGS_FEED_79_PNG = '/ggs-feed/ggs-feed-79-promo-lotion.png?v=4';
 const GGS_FEED_77_POSTER = '/ggs-feed/ggs-feed-77-poster.jpg?v=2';
 import ggsStoryReelsCover from '@/assets/ggs-story-12-creambath-reels-cover.png.asset.json';
 import ggsStoryUltahArka from '@/assets/ggs-story-10-ultah-ade-arka-hd.mp4.asset.json';
