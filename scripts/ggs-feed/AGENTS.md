@@ -5,3 +5,4 @@
 - Feed 76 uses build_benefits_76.py and benefits76.json for one embedded preview/download PNG; render its title with real font glyphs to preserve spelling and rebuild after composition changes.
 
 - Feed 77 is rebuilt by build_nails_77.py from the embedded 24 fps window clip in nails77-inputs: each shot is motion-interpolated to 60 fps and the hard cut is dissolved, never frame-duplicated; why: the owner found duplicated frames and the cut choppy, and preview/download/remixes must share one MP4 plus poster.
+- Feed 78 uses build_contact_78.py and contact78.json (tested against home75/open74 data) with Feed 75's scooter cutout and rasterised brand-icon glyphs in contact78-inputs, one embedded preview/download PNG; why: contact details stay consistent across slides and preview matches download.
