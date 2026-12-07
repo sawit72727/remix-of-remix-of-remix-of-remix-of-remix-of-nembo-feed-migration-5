@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Perbaiki ejaan Treatment dan komposisi Feed 76; perbarui PNG pratinjau/unduhan dan periksa tampilannya.
+- [x] Perbaiki ejaan Treatment dan komposisi Feed 76; PNG pratinjau/unduhan diperbarui dan periksa tampilannya.
 - [x] GGS Feed 76: kelebihan treatment, desain bingkai kepang dan PNG pratinjau/unduhan yang sama; terverifikasi di ponsel dan komputer.
 - [x] Sesuaikan isi Feed 76: tempat, pelayanan terapis, promo, cepat tanggap, serta pilihan treatment.
 
