@@ -49,3 +49,5 @@
 - [x] GGS Feed 77: gerakan video dihaluskan (60 fps) dan pergantian adegan dibuat melebur, tidak patah-patah.
 - [x] GGS Feed 78: Contact Center dengan cowok-cewek naik motor GGS, WhatsApp, Instagram, jam buka dan booking.
 - [x] GGS Feed 78: tulisan GGS di atas dihapus, semua isi diratakan ke tengah bingkai.
+
+- [x] GGS Story 27: sampul POV customer nggak sabar treatment dari reel Dgo5mCPyph-, bingkai kepang dan PNG unduhan sama.
