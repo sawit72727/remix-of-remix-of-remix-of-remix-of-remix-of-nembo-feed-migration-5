@@ -74,6 +74,19 @@ def sticker(canvas, center, angle, kicker, name, price, start, bg="#ffffff", kco
     canvas.alpha_composite(s, (p[0], p[1] + 18)); canvas.alpha_composite(c, p)
 
 
+def lighten_pink(im):
+    """Brighten only the magenta letter faces (owner found the title pink too dark); plants and props stay."""
+    import numpy as np
+    rgba = np.array(im.convert("RGBA"))
+    hsv = np.array(Image.fromarray(rgba[..., :3]).convert("HSV")).astype(float)
+    h, sat, v = hsv[..., 0], hsv[..., 1], hsv[..., 2]
+    w = np.clip((h - 205) / 12, 0, 1) * np.clip((246 - h) / 8, 0, 1) * np.clip((sat - 90) / 60, 0, 1)
+    hsv[..., 2] = v + w * (255 - v) * 0.55
+    hsv[..., 1] = sat * (1 - 0.22 * w)
+    out = np.array(Image.fromarray(hsv.clip(0, 255).astype("uint8"), "HSV").convert("RGB"))
+    return Image.fromarray(np.dstack([out, rgba[..., 3]]), "RGBA")
+
+
 def overlay():
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     # soft scrims so text reads over moving footage
@@ -87,16 +100,18 @@ def overlay():
     # AI-lettered title (owner's reference style); real words stay in the slide alt text
     t = Image.open(HERE / "libur80-inputs/judul-libur-family-gathering.png")
     t = t.resize((1760, round(t.height * 1760 / t.width)), Image.Resampling.LANCZOS)
-    img.alpha_composite(t, (CX - t.width // 2, 90))
+    img.alpha_composite(lighten_pink(t), (CX - t.width // 2, 90))
     d = ImageDraw.Draw(img)
     # date pill in the title's glossy pink so it reads as part of the lettering
     d.rounded_rectangle((CX - 500, 968, CX + 500, 1108), radius=70, fill="#ffffff")
-    d.rounded_rectangle((CX - 488, 980, CX + 488, 1096), radius=58, fill="#ff2fa0")
-    d.rounded_rectangle((CX - 470, 988, CX + 470, 1030), radius=22, fill="#ff6fbe")
+    d.rounded_rectangle((CX - 488, 980, CX + 488, 1096), radius=58, fill="#ff5cb3")
+    d.rounded_rectangle((CX - 470, 988, CX + 470, 1030), radius=22, fill="#ff8fcd")
     d.text((CX, 1036), "9–10 Desember 2026", font=f(76), fill="#ffffff", anchor="mm", stroke_width=3, stroke_fill="#b0116b")
     # reopening note: plain white pill tucked under the date (owner disliked the notched yellow ribbon)
-    d.rounded_rectangle((CX - 400, 1128, CX + 400, 1232), radius=52, fill="#ffffff", outline="#ff8cc8", width=6)
-    d.text((CX, 1180), "Buka lagi 11 Desember", font=f(60), fill=ACCENT, anchor="mm")
+    note, nf = "Buka lagi 11 Desember", f(58)
+    hw = round(d.textlength(note, font=nf) / 2) + 90  # roomy side padding (owner found it too tight)
+    d.rounded_rectangle((CX - hw, 1144, CX + hw, 1276), radius=66, fill="#ffffff", outline="#ff8cc8", width=6)
+    d.text((CX, 1210), note, font=nf, fill=ACCENT, anchor="mm")
     # promo block
     fancy(img, (CX, 2140), "Mau perawatan? Hari ini ya!", f(104, "title"), "#ffffff", "#ffd6e7", RED, sw=12, depth=10, angle=-2)
     o = {x["name"]: x for x in DATA["offers"]}
