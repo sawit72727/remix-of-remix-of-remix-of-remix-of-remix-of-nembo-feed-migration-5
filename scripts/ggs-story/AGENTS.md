@@ -5,3 +5,4 @@
 - GGS Story 26 (`compose26.py`) reuses Story 24's plaque layout with the owner's reel cover (DgokEJqSbbD, AI-sharpened only); never run `normalize_titles.py` on it; why: same lifted plaque as Story 24.
 
 - GGS Story 27 uses `scripts/ggs-story/compose27.py` and its reel-cover source pointer (or `--photo`) to produce one embedded 2160×3840 POV PNG for preview and download; never normalize its typed caption as botanical lettering; why: preserve original faces and keep the POV cover reproducible.
+- GGS Story 28 (`build_libur_28.py`) is the 9:16 "hari ini libur" video reusing Feed 80's clip, title and pills via `build_libur_80` helpers; preview and download use the same MP4; why: must match Feed 80 and the download.

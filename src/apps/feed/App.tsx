@@ -175,6 +175,8 @@ const GGS_STORY_23_PNG = '/ggs-story/ggs-story-23-nail-art.png?v=1';
 const GGS_STORY_24_PNG = '/ggs-story/ggs-story-24-nail-art.png?v=1';
 const GGS_STORY_26_PNG = '/ggs-story/ggs-story-26-nail-art.png?v=1';
 const GGS_STORY_27_PNG = '/ggs-story/ggs-story-27-pov-treatment.png?v=1';
+const GGS_STORY_28_MP4 = '/ggs-story/ggs-story-28-libur-hari-ini.mp4?v=1';
+const GGS_STORY_28_POSTER = '/ggs-story/ggs-story-28-poster.jpg?v=1';
 const GGS_STORY_25_MP4 = '/ggs-story/ggs-story-25-reel-15s.mp4?v=2';
 const GGS_FEED_71_PNG = '/ggs-feed/ggs-feed-71-promo.png?v=3';
 const GGS_FEED_72_PNG = '/ggs-feed/ggs-feed-72-terapis.png?v=3';
@@ -3186,6 +3188,9 @@ function ClientFeedArtwork({
   if (isStory && slide === 16) {
     return <GgsStoryFrameSlide exportRef={exportRef} offer="massageHair" />;
   }
+  if (isStory && slide === 28) {
+    return <GgsFestiveNailsVideo src={GGS_STORY_28_MP4} poster={GGS_STORY_28_POSTER} story label="GGS Story 28 — hari ini kami libur Family Gathering 9–10 Desember 2026, buka lagi 11 Desember" />;
+  }
   if (isStory && slide === 27) {
     return (
       <section ref={exportRef} aria-label="GGS Story POV customer nggak sabar treatment" className="aspect-[9/16] w-full">
@@ -3837,7 +3842,7 @@ function App() {
       ? []
       : isGgsFeed
       ? isGgsStory
-        ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]
+        ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]
         : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80]
       : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, ...DIVISION_SLIDES, NEMPO_PAHLAWAN_SLIDE, NEMPO_CS_SLIDE, NEMPO_BAJIDORAN_SLIDE, NEMPO_BAJIDORAN_REEL_SLIDE, NEMPO_BAJIDORAN_SAWER_SLIDE, 49, NEMPO_SADULI_DJ_SLIDE, NEMPO_AJAK_REQUEST_SLIDE, NEMPO_HARI_INI_SLIDE, NEMPO_TERIMA_KASIH_SLIDE, NEMPO_MALAM_MINGGU_SLIDE, NEMPO_KOLABORASI_SLIDE, NEMPO_KOLABORASI_CARA_SLIDE, NEMPO_CAR_FREE_DAY_SLIDE, NEMPO_CFD_INFO_SLIDE, ...NEMPO_MOMEN_DIGITAL_SLIDES, NEMPO_BAJIDORAN_FEST_SLIDE, NEMPO_HARI_GURU_SLIDE, ...CALENDAR_SLIDES, NEMPO_TAHUN_BARU_SLIDE];
   const selectedSlide =
@@ -4683,6 +4688,8 @@ function App() {
                 label="Download PNG"
                 className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               />
+            ) : isGgsStory && activeClientSlide === 28 ? (
+              <PrebuiltVideoDownload key="ggs-story-28" src={GGS_STORY_28_MP4} fileName="GGS-Story-28-Libur-Hari-Ini.mp4" />
             ) : isGgsStory && activeClientSlide === 27 ? (
               <PrebuiltPngDownload
                 key="ggs-story-27"
