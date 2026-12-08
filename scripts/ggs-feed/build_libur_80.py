@@ -1,8 +1,9 @@
-"""GGS Feed 80: Family Gathering holiday + 'treat yourself today' promo poster.
-Full-bleed cartoon AI scene (owner: no braid frame, cartoon faces), real-font text, prices from promo19.json."""
-import json
+"""GGS Feed 80: Family Gathering holiday + 'perawatan hari ini' promo video.
+Cartoon AI rafting clip (owner: cartoon faces, no braid frame, video) under a
+transparent real-font overlay; prices come from Story 19's promo19.json."""
+import json, subprocess, sys
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageChops
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -20,68 +21,116 @@ def rp(n):
     return "Rp" + f"{n:,}".replace(",", ".")
 
 
-def shadowed(img, draw_fn, blur=16, offset=16, alpha=90):
-    sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    draw_fn(ImageDraw.Draw(sh), (20, 40, 110, alpha), offset)
-    img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(blur)))
-    draw_fn(ImageDraw.Draw(img), None, 0)
+def fancy(canvas, xy, text, font, top, bottom, outline, sw=16, depth=14, angle=0):
+    """Gradient-filled word with outline, 3D extrusion and soft drop shadow."""
+    box = Image.new("L", (W, 600), 0)
+    ImageDraw.Draw(box).text((W // 2, 300), text, font=font, fill=255, anchor="mm")
+    bb = box.getbbox()
+    pad = sw + depth + 40
+    m = box.crop((bb[0] - pad, bb[1] - pad, bb[2] + pad, bb[3] + pad))
+    sw_mask = m.filter(ImageFilter.MaxFilter(sw * 2 + 1))
+    layer = Image.new("RGBA", m.size, (0, 0, 0, 0))
+    shadow = Image.new("RGBA", m.size, (20, 30, 90, 0))
+    sh = Image.new("L", m.size, 0)
+    sh.paste(sw_mask, (0, depth + 10))
+    shadow.putalpha(sh.filter(ImageFilter.GaussianBlur(14)).point(lambda v: v * 0.55))
+    layer.alpha_composite(shadow)
+    for i in range(depth, 0, -1):
+        e = Image.new("RGBA", m.size, outline)
+        a = Image.new("L", m.size, 0); a.paste(sw_mask, (0, i))
+        e.putalpha(a); layer.alpha_composite(e)
+    o = Image.new("RGBA", m.size, outline); o.putalpha(sw_mask); layer.alpha_composite(o)
+    w2 = m.filter(ImageFilter.MaxFilter(7))
+    wh = Image.new("RGBA", m.size, "#ffffff"); wh.putalpha(w2); layer.alpha_composite(wh)
+    g = Image.linear_gradient("L").resize(m.size)
+    t, b = Image.new("RGBA", m.size, top), Image.new("RGBA", m.size, bottom)
+    fill = Image.composite(b, t, g); fill.putalpha(m)
+    layer.alpha_composite(fill)
+    gl = Image.new("RGBA", m.size, (255, 255, 255, 0))
+    hl = Image.new("L", m.size, 0); hl.paste(m.crop((0, 0, m.width, m.height // 2)), (0, 0))
+    gl.putalpha(ImageChops.multiply(hl, Image.new("L", m.size, 70))); layer.alpha_composite(gl)
+    if angle:
+        layer = layer.rotate(angle, resample=Image.Resampling.BICUBIC, expand=True)
+    canvas.alpha_composite(layer, (xy[0] - layer.width // 2, xy[1] - layer.height // 2))
 
 
-def title(img, xy, text, font, fill, stroke, sw):
-    def fn(d, sc, off):
-        d.text((xy[0], xy[1] + off), text, font=font, fill=sc or fill, anchor="mm",
-               stroke_width=sw, stroke_fill=sc or stroke)
-    shadowed(img, fn)
-
-
-def card(img, center, angle, kicker, name, price, start):
-    cw, ch = 620, 360
-    c = Image.new("RGBA", (cw + 80, ch + 80), (0, 0, 0, 0))
+def sticker(canvas, center, angle, kicker, name, price, start, bg="#ffffff", kcol=ACCENT):
+    cw, ch = 560, 330
+    c = Image.new("RGBA", (cw + 60, ch + 60), (0, 0, 0, 0))
     d = ImageDraw.Draw(c)
-    d.rounded_rectangle((40, 40, 40 + cw, 40 + ch), radius=60, fill="#ffffff")
-    d.text((40 + cw / 2, 110), kicker, font=f(44), fill=ACCENT, anchor="mm")
-    d.text((40 + cw / 2, 200), name, font=f(84, "title"), fill=RED, anchor="mm")
+    d.rounded_rectangle((30, 30, 30 + cw, 30 + ch), radius=56, fill=bg, outline="#ffd6e7", width=8)
+    kw = d.textlength(kicker, font=f(38)) + 60
+    d.rounded_rectangle((30 + cw / 2 - kw / 2, 58, 30 + cw / 2 + kw / 2, 118), radius=30, fill=kcol)
+    d.text((30 + cw / 2, 88), kicker, font=f(38), fill="#ffffff", anchor="mm")
+    d.text((30 + cw / 2, 180), name, font=f(80, "title"), fill=RED, anchor="mm")
     if start:
-        d.text((40 + cw / 2, 270), "mulai", font=f(38), fill="#9b6a80", anchor="mm")
-    d.text((40 + cw / 2, 330 if start else 305), price, font=f(80), fill=INK, anchor="mm")
+        d.text((30 + cw / 2, 240), "mulai", font=f(36), fill="#9b6a80", anchor="mm")
+    d.text((30 + cw / 2, 300 if start else 280), price, font=f(78), fill=INK, anchor="mm")
     c = c.rotate(angle, resample=Image.Resampling.BICUBIC, expand=True)
-    sh = Image.new("RGBA", c.size, (0, 0, 0, 0))
-    sh.putalpha(c.getchannel("A").point(lambda v: v * 0.35))
-    sh = sh.filter(ImageFilter.GaussianBlur(18))
-    pos = (center[0] - c.width // 2, center[1] - c.height // 2)
-    img.alpha_composite(sh, (pos[0], pos[1] + 20))
-    img.alpha_composite(c, pos)
+    s = Image.new("RGBA", c.size, (40, 20, 60, 0))
+    s.putalpha(c.getchannel("A").point(lambda v: v * 0.4))
+    s = s.filter(ImageFilter.GaussianBlur(16))
+    p = (center[0] - c.width // 2, center[1] - c.height // 2)
+    canvas.alpha_composite(s, (p[0], p[1] + 18)); canvas.alpha_composite(c, p)
 
 
-def build(out=ROOT / "public/ggs-feed/ggs-feed-80-libur-family-gathering.png"):
-    img = Image.open(HERE / "libur80-inputs/promo-ai.png").convert("RGB").resize((W, H), Image.Resampling.LANCZOS).convert("RGBA")
+def overlay():
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    # soft scrims so text reads over moving footage
+    sc = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(sc)
+    for i in range(1300):
+        sd.line((0, i, W, i), fill=(25, 70, 160, int(120 * (1 - i / 1300))))
+    for i in range(700):
+        sd.line((0, H - i, W, H - i), fill=(122, 15, 60, int(200 * (1 - i / 700))))
+    img.alpha_composite(sc)
     d = ImageDraw.Draw(img)
-    # top logo-style chip
-    d.rounded_rectangle((CX - 330, -60, CX + 330, 140), radius=70, fill="#ffffff")
-    d.text((CX, 75), "GGS BEAUTY", font=f(64), fill=ACCENT, anchor="mm")
-    title(img, (CX, 300), "LIBUR FAMILY", f(190, "title"), "#ffffff", INK, 14)
-    title(img, (CX, 490), "GATHERING", f(210, "title"), "#ffd6e7", INK, 14)
+    d.rounded_rectangle((CX - 300, -60, CX + 300, 130), radius=70, fill="#ffffff")
+    d.text((CX, 68), "GGS BEAUTY", font=f(60), fill=ACCENT, anchor="mm")
+    # AI-lettered title (owner's reference style); real words stay in the slide alt text
+    t = Image.open(HERE / "libur80-inputs/judul-libur-family-gathering.png")
+    t = t.resize((1900, round(t.height * 1900 / t.width)), Image.Resampling.LANCZOS)
+    s = Image.new("RGBA", t.size, (40, 10, 60, 0)); s.putalpha(t.getchannel("A").point(lambda v: v * 0.45))
+    img.alpha_composite(s.filter(ImageFilter.GaussianBlur(18)), (CX - t.width // 2, 175))
+    img.alpha_composite(t, (CX - t.width // 2, 150))
     d = ImageDraw.Draw(img)
-    d.rounded_rectangle((CX - 640, 610, CX + 640, 740), radius=65, fill="#ffc83d", outline="#ffffff", width=8)
-    d.text((CX, 675), "9–10 Des 2026 · Buka lagi 11 Des", font=f(68), fill=INK, anchor="mm")
-    d.rounded_rectangle((CX - 560, 790, CX + 560, 900), radius=55, fill=RED)
-    d.text((CX, 845), "Mau perawatan? Hari ini ya!", font=f(66), fill="#ffffff", anchor="mm")
+    d.rounded_rectangle((CX - 470, 1000, CX + 470, 1120), radius=60, fill="#ffffff")
+    d.text((CX, 1060), "9–10 Desember 2026", font=f(70), fill=ACCENT, anchor="mm")
+    ribbon = Image.new("RGBA", (900, 120), (0, 0, 0, 0)); rd = ImageDraw.Draw(ribbon)
+    rd.polygon([(0, 0), (900, 0), (860, 60), (900, 120), (0, 120), (40, 60)], fill="#ffc83d")
+    rd.text((450, 60), "Buka lagi 11 Desember!", font=f(62), fill=INK, anchor="mm")
+    ribbon = ribbon.rotate(-3, resample=Image.Resampling.BICUBIC, expand=True)
+    img.alpha_composite(ribbon, (CX - ribbon.width // 2 + 60, 1140))
+    # promo block
+    fancy(img, (CX, 2140), "Mau perawatan? Hari ini ya!", f(104, "title"), "#ffffff", "#ffd6e7", RED, sw=12, depth=10, angle=-2)
     o = {x["name"]: x for x in DATA["offers"]}
-    card(img, (390, 1180), 8, "PROMO HARI INI", "Nail Art", rp(o["Nail Art"]["price"]), True)
-    card(img, (1780, 1140), -8, "PROMO HARI INI", "Creambath", rp(o["Creambath"]["price"]), True)
-    card(img, (400, 2330), -6, "60 MENIT", "Massage", rp(o["Massage"]["price"]), False)
-    pk = DATA["package"]
-    card(img, (1770, 2390), 7, "PAKET LENGKAP", "Body Spa", rp(pk["price"]), False)
-    # bottom contact bar
+    sticker(img, (410, 2470), 6, "PROMO", "Nail Art", rp(o["Nail Art"]["price"]), True)
+    sticker(img, (1080, 2440), -3, "PROMO", "Creambath", rp(o["Creambath"]["price"]), True, bg="#fff4f8")
+    sticker(img, (1750, 2470), 5, "60 MENIT", "Massage", rp(o["Massage"]["price"]), False, kcol=RED)
     d = ImageDraw.Draw(img)
-    d.rectangle((0, H - 170, W, H), fill="#ffffff")
-    d.text((W * 0.27, H - 85), "WA " + DATA["phone"], font=f(58), fill=INK, anchor="mm")
-    d.line((CX, H - 130, CX, H - 40), fill="#f3a6c4", width=5)
-    d.text((W * 0.73, H - 85), "IG " + DATA["instagram"], font=f(58), fill=INK, anchor="mm")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    img.convert("RGB").save(out, optimize=True)
+    d.text((CX, 2780), f"WA {DATA['phone']}   •   IG {DATA['instagram']}", font=f(56), fill="#ffffff", anchor="mm")
+    return img
+
+
+def build():
+    ov = overlay()
+    ov_path = HERE / "libur80-inputs/overlay.png"
+    ov.resize((1080, 1440), Image.Resampling.LANCZOS).save(ov_path)
+    src = HERE / "libur80-inputs/rafting-9x16.mp4"
+    out = ROOT / "public/ggs-feed/ggs-feed-80-libur-family-gathering.mp4"
+    poster = ROOT / "public/ggs-feed/ggs-feed-80-libur-family-gathering.png"
+    vf = ("[0:v]fps=30,scale=1080:-2,crop=1080:1440:0:(ih-1440)/2,setsar=1[v];"
+          "[v][1:v]overlay=0:0,format=yuv420p")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-loop", "1", "-i", str(ov_path),
+                    "-filter_complex", vf, "-t", "8", "-an", "-c:v", "libx264", "-profile:v", "high",
+                    "-crf", "16", "-movflags", "+faststart", str(out)], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1", "-i", str(out), "-frames:v", "1", str(poster)], check=True)
     return out
 
 
 if __name__ == "__main__":
-    print(build())
+    if "--overlay" in sys.argv:
+        o = overlay(); o.save("/tmp/f80/ov.png")
+        bg = Image.open(HERE / "libur80-inputs/rafting-ai.png").convert("RGBA").resize((W, H))
+        bg.alpha_composite(o); bg.convert("RGB").resize((720, 960)).save("/tmp/f80/c.jpg")
+    else:
+        print(build())
