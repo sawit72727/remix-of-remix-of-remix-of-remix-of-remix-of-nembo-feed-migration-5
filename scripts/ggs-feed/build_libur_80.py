@@ -126,16 +126,16 @@ def overlay():
 def build():
     ov = overlay()
     ov_path = HERE / "libur80-inputs/overlay.png"
-    ov.resize((1080, 1440), Image.Resampling.LANCZOS).save(ov_path)
+    ov.save(ov_path)  # full 2160x2880 so text stays sharp
     src = HERE / "libur80-inputs/rafting-9x16.mp4"
     out = ROOT / "public/ggs-feed/ggs-feed-80-libur-family-gathering.mp4"
     poster = ROOT / "public/ggs-feed/ggs-feed-80-poster.jpg"
-    vf = ("[0:v]fps=30,scale=1080:-2,crop=1080:1440:0:0,setsar=1[v];"
+    vf = ("[0:v]fps=30,scale=2160:-2:flags=lanczos,crop=2160:2880:0:0,hqdn3d=1.5:1.5:3:3,unsharp=5:5:0.8:5:5:0,setsar=1[v];"
           "[v][1:v]overlay=0:0,format=yuv420p")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-loop", "1", "-i", str(ov_path),
                     "-filter_complex", vf, "-t", "8", "-an", "-c:v", "libx264", "-profile:v", "high",
-                    "-crf", "16", "-movflags", "+faststart", str(out)], check=True)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1", "-i", str(out), "-frames:v", "1", "-q:v", "3", str(poster)], check=True)
+                    "-crf", "25", "-preset", "slow", "-tune", "film", "-movflags", "+faststart", str(out)], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1", "-i", str(out), "-frames:v", "1", "-q:v", "2", str(poster)], check=True)
     return out
 
 
