@@ -87,8 +87,6 @@ def overlay():
     # AI-lettered title (owner's reference style); real words stay in the slide alt text
     t = Image.open(HERE / "libur80-inputs/judul-libur-family-gathering.png")
     t = t.resize((1760, round(t.height * 1760 / t.width)), Image.Resampling.LANCZOS)
-    s = Image.new("RGBA", t.size, (40, 10, 60, 0)); s.putalpha(t.getchannel("A").point(lambda v: v * 0.45))
-    img.alpha_composite(s.filter(ImageFilter.GaussianBlur(18)), (CX - t.width // 2, 115))
     img.alpha_composite(t, (CX - t.width // 2, 90))
     d = ImageDraw.Draw(img)
     # date pill in the title's glossy pink so it reads as part of the lettering
@@ -96,11 +94,9 @@ def overlay():
     d.rounded_rectangle((CX - 488, 980, CX + 488, 1096), radius=58, fill="#ff2fa0")
     d.rounded_rectangle((CX - 470, 988, CX + 470, 1030), radius=22, fill="#ff6fbe")
     d.text((CX, 1036), "9–10 Desember 2026", font=f(76), fill="#ffffff", anchor="mm", stroke_width=3, stroke_fill="#b0116b")
-    ribbon = Image.new("RGBA", (900, 120), (0, 0, 0, 0)); rd = ImageDraw.Draw(ribbon)
-    rd.polygon([(0, 0), (900, 0), (860, 60), (900, 120), (0, 120), (40, 60)], fill="#ffc83d")
-    rd.text((450, 60), "Buka lagi 11 Desember!", font=f(62), fill=INK, anchor="mm")
-    ribbon = ribbon.rotate(-3, resample=Image.Resampling.BICUBIC, expand=True)
-    img.alpha_composite(ribbon, (CX - ribbon.width // 2, 1126))
+    # reopening note: plain white pill tucked under the date (owner disliked the notched yellow ribbon)
+    d.rounded_rectangle((CX - 400, 1128, CX + 400, 1232), radius=52, fill="#ffffff", outline="#ff8cc8", width=6)
+    d.text((CX, 1180), "Buka lagi 11 Desember", font=f(60), fill=ACCENT, anchor="mm")
     # promo block
     fancy(img, (CX, 2140), "Mau perawatan? Hari ini ya!", f(104, "title"), "#ffffff", "#ffd6e7", RED, sw=12, depth=10, angle=-2)
     o = {x["name"]: x for x in DATA["offers"]}
