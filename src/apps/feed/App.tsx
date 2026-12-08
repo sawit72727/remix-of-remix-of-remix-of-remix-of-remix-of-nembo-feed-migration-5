@@ -184,7 +184,8 @@ const GGS_FEED_75_PNG = '/ggs-feed/ggs-feed-75-home-service.png?v=2';
 const GGS_FEED_76_PNG = '/ggs-feed/ggs-feed-76-kelebihan-treatment.png?v=3';
 const GGS_FEED_77_MP4 = '/ggs-feed/ggs-feed-77-pilihan-nail-art.mp4?v=2';
 const GGS_FEED_78_PNG = '/ggs-feed/ggs-feed-78-contact-center.png?v=2';
-const GGS_FEED_80_PNG = '/ggs-feed/ggs-feed-80-libur-family-gathering.png?v=2';
+const GGS_FEED_80_MP4 = '/ggs-feed/ggs-feed-80-libur-family-gathering.mp4?v=3';
+const GGS_FEED_80_POSTER = '/ggs-feed/ggs-feed-80-poster.jpg?v=3';
 const GGS_FEED_79_PNG = '/ggs-feed/ggs-feed-79-promo-lotion.png?v=4';
 const GGS_FEED_77_POSTER = '/ggs-feed/ggs-feed-77-poster.jpg?v=2';
 import ggsStoryReelsCover from '@/assets/ggs-story-12-creambath-reels-cover.png.asset.json';
@@ -3073,11 +3074,7 @@ function ClientFeedArtwork({
   slide: ClientSlide;
 }) {
   if (!isStory && slide === 80) {
-    return (
-      <section ref={exportRef} aria-label="GGS Feed Libur Family Gathering" className="aspect-[3/4] w-full">
-        <img src={GGS_FEED_80_PNG} alt="GGS Beauty libur Family Gathering 9–10 Desember 2026, buka lagi 11 Desember. Mau perawatan? Hari ini ya!" className="block h-full w-full object-contain" />
-      </section>
-    );
+    return <GgsFestiveNailsVideo src={GGS_FEED_80_MP4} poster={GGS_FEED_80_POSTER} label="GGS Feed 80 — libur Family Gathering 9–10 Desember 2026, buka lagi 11 Desember. Mau perawatan? Hari ini ya!" />;
   }
   if (!isStory && slide === 79) {
     return (
@@ -4619,13 +4616,7 @@ function App() {
                 </p>
               </>
             ) : isGgsFeed && !isGgsStory && activeClientSlide === 80 ? (
-              <PrebuiltPngDownload
-                key="ggs-feed-80"
-                src={GGS_FEED_80_PNG}
-                fileName="GGS-Feed-80-Libur-Family-Gathering.png"
-                label="Download PNG"
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              />
+              <PrebuiltVideoDownload key="ggs-feed-80" src={GGS_FEED_80_MP4} fileName="GGS-Feed-80-Libur-Family-Gathering.mp4" />
             ) : isGgsFeed && !isGgsStory && activeClientSlide === 79 ? (
               <PrebuiltPngDownload
                 key="ggs-feed-79"

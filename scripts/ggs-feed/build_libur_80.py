@@ -84,22 +84,23 @@ def overlay():
         sd.line((0, H - i, W, H - i), fill=(122, 15, 60, int(200 * (1 - i / 700))))
     img.alpha_composite(sc)
     d = ImageDraw.Draw(img)
-    d.rounded_rectangle((CX - 300, -60, CX + 300, 130), radius=70, fill="#ffffff")
-    d.text((CX, 68), "GGS BEAUTY", font=f(60), fill=ACCENT, anchor="mm")
     # AI-lettered title (owner's reference style); real words stay in the slide alt text
     t = Image.open(HERE / "libur80-inputs/judul-libur-family-gathering.png")
-    t = t.resize((1900, round(t.height * 1900 / t.width)), Image.Resampling.LANCZOS)
+    t = t.resize((1760, round(t.height * 1760 / t.width)), Image.Resampling.LANCZOS)
     s = Image.new("RGBA", t.size, (40, 10, 60, 0)); s.putalpha(t.getchannel("A").point(lambda v: v * 0.45))
-    img.alpha_composite(s.filter(ImageFilter.GaussianBlur(18)), (CX - t.width // 2, 175))
-    img.alpha_composite(t, (CX - t.width // 2, 150))
+    img.alpha_composite(s.filter(ImageFilter.GaussianBlur(18)), (CX - t.width // 2, 115))
+    img.alpha_composite(t, (CX - t.width // 2, 90))
     d = ImageDraw.Draw(img)
-    d.rounded_rectangle((CX - 470, 1000, CX + 470, 1120), radius=60, fill="#ffffff")
-    d.text((CX, 1060), "9–10 Desember 2026", font=f(70), fill=ACCENT, anchor="mm")
+    # date pill in the title's glossy pink so it reads as part of the lettering
+    d.rounded_rectangle((CX - 500, 968, CX + 500, 1108), radius=70, fill="#ffffff")
+    d.rounded_rectangle((CX - 488, 980, CX + 488, 1096), radius=58, fill="#ff2fa0")
+    d.rounded_rectangle((CX - 470, 988, CX + 470, 1030), radius=22, fill="#ff6fbe")
+    d.text((CX, 1036), "9–10 Desember 2026", font=f(76), fill="#ffffff", anchor="mm", stroke_width=3, stroke_fill="#b0116b")
     ribbon = Image.new("RGBA", (900, 120), (0, 0, 0, 0)); rd = ImageDraw.Draw(ribbon)
     rd.polygon([(0, 0), (900, 0), (860, 60), (900, 120), (0, 120), (40, 60)], fill="#ffc83d")
     rd.text((450, 60), "Buka lagi 11 Desember!", font=f(62), fill=INK, anchor="mm")
     ribbon = ribbon.rotate(-3, resample=Image.Resampling.BICUBIC, expand=True)
-    img.alpha_composite(ribbon, (CX - ribbon.width // 2 + 60, 1140))
+    img.alpha_composite(ribbon, (CX - ribbon.width // 2, 1126))
     # promo block
     fancy(img, (CX, 2140), "Mau perawatan? Hari ini ya!", f(104, "title"), "#ffffff", "#ffd6e7", RED, sw=12, depth=10, angle=-2)
     o = {x["name"]: x for x in DATA["offers"]}
@@ -117,20 +118,20 @@ def build():
     ov.resize((1080, 1440), Image.Resampling.LANCZOS).save(ov_path)
     src = HERE / "libur80-inputs/rafting-9x16.mp4"
     out = ROOT / "public/ggs-feed/ggs-feed-80-libur-family-gathering.mp4"
-    poster = ROOT / "public/ggs-feed/ggs-feed-80-libur-family-gathering.png"
-    vf = ("[0:v]fps=30,scale=1080:-2,crop=1080:1440:0:(ih-1440)/2,setsar=1[v];"
+    poster = ROOT / "public/ggs-feed/ggs-feed-80-poster.jpg"
+    vf = ("[0:v]fps=30,scale=1080:-2,crop=1080:1440:0:0,setsar=1[v];"
           "[v][1:v]overlay=0:0,format=yuv420p")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-loop", "1", "-i", str(ov_path),
                     "-filter_complex", vf, "-t", "8", "-an", "-c:v", "libx264", "-profile:v", "high",
                     "-crf", "16", "-movflags", "+faststart", str(out)], check=True)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1", "-i", str(out), "-frames:v", "1", str(poster)], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1", "-i", str(out), "-frames:v", "1", "-q:v", "3", str(poster)], check=True)
     return out
 
 
 if __name__ == "__main__":
     if "--overlay" in sys.argv:
         o = overlay(); o.save("/tmp/f80/ov.png")
-        bg = Image.open(HERE / "libur80-inputs/rafting-ai.png").convert("RGBA").resize((W, H))
+        bg = Image.open("/tmp/f80/fr1.jpg").convert("RGBA").resize((W, 3840)).crop((0, 0, W, H))
         bg.alpha_composite(o); bg.convert("RGB").resize((720, 960)).save("/tmp/f80/c.jpg")
     else:
         print(build())

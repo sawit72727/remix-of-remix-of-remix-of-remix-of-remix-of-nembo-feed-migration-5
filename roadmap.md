@@ -51,3 +51,4 @@
 - [x] GGS Feed 78: tulisan GGS di atas dihapus, semua isi diratakan ke tengah bingkai.
 
 - [x] GGS Story 27: sampul POV customer nggak sabar treatment dari reel Dgo5mCPyph-, bingkai kepang dan PNG unduhan sama.
+- [x] GGS Feed 80: video rafting kartun libur Family Gathering 9–10 Desember 2026 dengan judul bertopi, tanggal dan promo; putar dan unduhan MP4 diperiksa.
