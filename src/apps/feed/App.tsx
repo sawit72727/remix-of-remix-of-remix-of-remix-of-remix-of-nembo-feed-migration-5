@@ -1,4 +1,3 @@
-import ggsFeed81Video from '@/assets/ggs-feed-81-libur-hari-ini.mp4.asset.json';
 import gscLogoImage from '@/assets/good-story-cafe-logo.jpg';
 import { GgsPromoPijatSlide } from './components/GgsPromoPijatSlide';
 import ggsPromoPijatPng from '@/assets/ggs-feed-65-promo-pijat.png';
@@ -187,8 +186,7 @@ const GGS_FEED_75_PNG = '/ggs-feed/ggs-feed-75-home-service.png?v=2';
 const GGS_FEED_76_PNG = '/ggs-feed/ggs-feed-76-kelebihan-treatment.png?v=3';
 const GGS_FEED_77_MP4 = '/ggs-feed/ggs-feed-77-pilihan-nail-art.mp4?v=2';
 const GGS_FEED_78_PNG = '/ggs-feed/ggs-feed-78-contact-center.png?v=2';
-const GGS_FEED_81_MP4 = ggsFeed81Video.url;
-const GGS_FEED_81_POSTER = '/ggs-feed/ggs-feed-81-poster.jpg?v=1';
+const GGS_FEED_81_PNG = '/ggs-feed/ggs-feed-81-libur-hari-ini.png?v=1';
 const GGS_FEED_80_MP4 = '/ggs-feed/ggs-feed-80-libur-family-gathering.mp4?v=7';
 const GGS_FEED_80_POSTER = '/ggs-feed/ggs-feed-80-poster.jpg?v=7';
 const GGS_FEED_79_PNG = '/ggs-feed/ggs-feed-79-promo-lotion.png?v=4';
@@ -3079,7 +3077,11 @@ function ClientFeedArtwork({
   slide: ClientSlide;
 }) {
   if (!isStory && slide === 81) {
-    return <GgsFestiveNailsVideo src={GGS_FEED_81_MP4} poster={GGS_FEED_81_POSTER} label="GGS Feed 81 — Mohon maaf hari ini libur. Besok Sabtu, 12 Desember 2026 buka kembali. Promo Nail Art mulai Rp35.000, Creambath mulai Rp80.000, Massage 60 menit Rp85.000." />;
+    return (
+      <section ref={exportRef} aria-label="GGS Feed Libur Hari Ini" className="aspect-[3/4] w-full">
+        <img src={GGS_FEED_81_PNG} alt="Mohon maaf, hari ini GGS Beauty libur. Besok buka kembali Sabtu, 12 Desember 2026" className="block h-full w-full object-contain" />
+      </section>
+    );
   }
   if (!isStory && slide === 80) {
     return <GgsFestiveNailsVideo src={GGS_FEED_80_MP4} poster={GGS_FEED_80_POSTER} label="GGS Feed 80 — libur Family Gathering 9–10 Desember 2026, buka lagi 11 Desember. Mau perawatan? Hari ini ya!" />;
@@ -4627,7 +4629,13 @@ function App() {
                 </p>
               </>
             ) : isGgsFeed && !isGgsStory && activeClientSlide === 81 ? (
-              <PrebuiltVideoDownload key="ggs-feed-81" src={GGS_FEED_81_MP4} fileName="GGS-Feed-81-Libur-Hari-Ini.mp4" />
+              <PrebuiltPngDownload
+                key="ggs-feed-81"
+                src={GGS_FEED_81_PNG}
+                fileName="GGS-Feed-81-Libur-Hari-Ini.png"
+                label="Download PNG"
+                className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              />
             ) : isGgsFeed && !isGgsStory && activeClientSlide === 80 ? (
               <PrebuiltVideoDownload key="ggs-feed-80" src={GGS_FEED_80_MP4} fileName="GGS-Feed-80-Libur-Family-Gathering.mp4" />
             ) : isGgsFeed && !isGgsStory && activeClientSlide === 79 ? (
