@@ -186,7 +186,7 @@ const GGS_FEED_75_PNG = '/ggs-feed/ggs-feed-75-home-service.png?v=2';
 const GGS_FEED_76_PNG = '/ggs-feed/ggs-feed-76-kelebihan-treatment.png?v=3';
 const GGS_FEED_77_MP4 = '/ggs-feed/ggs-feed-77-pilihan-nail-art.mp4?v=2';
 const GGS_FEED_78_PNG = '/ggs-feed/ggs-feed-78-contact-center.png?v=2';
-const GGS_FEED_81_PNG = '/ggs-feed/ggs-feed-81-libur-hari-ini.png?v=1';
+const GGS_FEED_81_PNG = '/ggs-feed/ggs-feed-81-libur-hari-ini.png?v=2';
 const GGS_FEED_80_MP4 = '/ggs-feed/ggs-feed-80-libur-family-gathering.mp4?v=7';
 const GGS_FEED_80_POSTER = '/ggs-feed/ggs-feed-80-poster.jpg?v=7';
 const GGS_FEED_79_PNG = '/ggs-feed/ggs-feed-79-promo-lotion.png?v=4';

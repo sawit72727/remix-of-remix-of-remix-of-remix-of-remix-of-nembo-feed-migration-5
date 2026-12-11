@@ -12,20 +12,19 @@ def build(out=ROOT / "public/ggs-feed/ggs-feed-81-libur-hari-ini.png"):
     # Owner wanted the usual braid-frame design (not the rafting video) and an Indonesian hair photo.
     frame, mask = make_frame()
     x0, y0, x1, y1 = mask.getbbox()
-    scene = Image.open(HERE / "libur81-inputs/hair-ai.png").convert("RGB")
+    scene = Image.open(HERE / "libur81-inputs/pinterest-ai.png").convert("RGB")
     k = max((x1 - x0) / scene.width, (y1 - y0) / scene.height)
     scene = scene.resize((round(scene.width * k), round(scene.height * k)), Image.Resampling.LANCZOS)
     img = Image.new("RGB", (W, H), "#f8c6d8")
-    img.paste(scene, (CX - scene.width // 2 - 120, y0))
+    img.paste(scene, (CX - scene.width // 2, y0))
     d = ImageDraw.Draw(img)
-    # title sits over the hair on the left, away from the face
-    for i, (t, s, c) in enumerate([("Mohon Maaf", 96, ACCENT), ("HARI INI", 150, INK), ("LIBUR", 190, INK)]):
-        pass
-    y = 1500
-    for t, s, c in [("Mohon maaf,", 90, "#ffffff"), ("HARI INI", 150, "#ffffff"), ("LIBUR", 200, "#ffd6e6")]:
-        fo = f(s, "title")
-        d.text((560, y), t, font=fo, fill=c, anchor="mm", stroke_width=8, stroke_fill=INK)
-        y += s + 30
+    # Pinterest-style: quiet serif text on the empty wall, no outlines
+    soft = "#8a4a63"
+    d.text((640, 560), "mohon maaf,", font=f(84, "body"), fill=soft, anchor="mm")
+    d.text((640, 700), "Hari Ini", font=f(150, "title"), fill=INK, anchor="mm")
+    d.text((640, 860), "Libur", font=f(190, "title"), fill=ACCENT, anchor="mm")
+    d.line((520, 975, 760, 975), fill=soft, width=4)
+    d.text((640, 1030), "sampai jumpa besok", font=f(48, "body"), fill=soft, anchor="mm")
     d.rounded_rectangle((330, 2470, 1830, 2770), radius=52, fill="#fff4f8", outline="#f3a6c4", width=6)
     d.text((CX, 2550), "Besok buka kembali", font=f(60), fill=ACCENT, anchor="mm")
     d.text((CX, 2665), "Sabtu, 12 Desember 2026", font=f(104, "title"), fill=INK, anchor="mm")
