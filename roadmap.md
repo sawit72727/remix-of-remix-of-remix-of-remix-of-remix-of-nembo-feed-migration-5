@@ -54,3 +54,4 @@
 - [x] GGS Feed 80: video rafting kartun libur Family Gathering 9–10 Desember 2026 dengan judul bertopi, tanggal dan promo; putar dan unduhan MP4 diperiksa.
 - [x] GGS Feed 80: hapus bayangan hitam pada judul dan ganti bentuk pita "Buka lagi 11 Desember" yang tidak disukai.
 - [x] GGS Feed 80: pink judul dibuat lebih terang; bentuk "Buka lagi" dilonggarkan.
+- [x] GGS Feed 81: mohon maaf hari ini libur, besok Sabtu 12 Desember 2026 buka kembali; masukkan promo yang ada dan periksa putar/unduhan.
